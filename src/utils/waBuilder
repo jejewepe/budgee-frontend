@@ -1,0 +1,9 @@
+export function buildWA(total) {
+  const phone = "6285161112704";
+
+  const text = encodeURIComponent(
+    `[Budgee Order]\n\nTotal sementara: Rp${total.toLocaleString("id-ID")}\n\nNama:\nNomor WA:\nCatatan tambahan:`
+  );
+
+  return `https://wa.me/${phone}?text=${text}`;
+}
