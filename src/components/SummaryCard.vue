@@ -40,8 +40,10 @@
         <div style="font-weight:800">Rp{{ fmt(totalBayar) }}</div>
         <div class="mini muted">Hemat ~Rp{{ fmt(savings) }}</div>
       </div>
-
-      <button class="btn" @click="sendWA">Pesan via WhatsApp</button>
+      <button class="btn" @click="submitOrder">
+        Simpan Order
+      </button>
+      <button class="btn" :disabled="rawTotal === 0" @click="sendWA">Pesan via WhatsApp</button>
     </div>
   </div>
 </template>
@@ -49,11 +51,13 @@
 <script setup>
 import { computed } from "vue";
 import { useBudgeeStore } from "@/stores/budgeeStore";
+import { apiAuth } from "@/lib/api";
+
 
 const store = useBudgeeStore();
 
 // CONSTANT — same as original
-const MARKET_MARKUP = 1.12;
+const MARKET_MARKUP = 1.15;
 
 // Formatting function
 function fmt(n) {
@@ -65,12 +69,18 @@ const rawTotal = computed(() => {
   let sum = 0;
   for (const catId in store.qty) {
     const prod = store.products.find(p => p.id === store.chosenProduct[catId]);
-    if (prod) {
-      sum += prod.price * store.qty[catId];
-    }
+    if (!prod || store.qty[catId] <= 0) return;
+    sum += prod.price * store.qty[catId];
+
   }
   return sum;
 });
+// const hasInvalidItem = computed(() =>
+//   Object.keys(store.enabled).some(catId =>
+//     store.enabled[catId] &&
+//     (!store.chosenProduct[catId] || store.qty[catId] <= 0)
+//   )
+// );
 
 // Discount amount
 const poolDiscount = computed(() =>
@@ -84,7 +94,7 @@ const totalBayar = computed(() =>
 
 // Market comparison
 const marketPrice = computed(() =>
-  Math.round(totalBayar.value * MARKET_MARKUP)
+  Math.round(rawTotal.value * MARKET_MARKUP)
 );
 
 const savings = computed(() =>
@@ -138,4 +148,44 @@ function sendWA() {
   const url = `https://wa.me/${PHONE}?text=${text}`;
   window.open(url, "_blank", "noopener");
 }
+
+async function submitOrder() {
+  try {
+    const items = [];
+
+    for (const catId in store.qty) {
+      const prod = store.products.find(
+        p => p.id === store.chosenProduct[catId]
+      );
+      if (!prod) continue;
+
+      items.push({
+        product_id: prod.id,
+        qty: store.qty[catId],
+        
+      });
+    }
+
+    if (items.length === 0) {
+      alert("Keranjang kosong");
+      return;
+    }
+    
+
+    const res = await apiAuth.post("/orders", {
+      budget: store.budget ?? 0,
+      pool_pct: store.poolPct,
+      items,
+    });
+    window.dispatchEvent(new Event('order-created'))
+
+    alert("Order tersimpan (ID: " + res.data.order_id + ")");
+  } catch (err) {
+      console.error("ORDER ERROR:", err);
+      console.error("RESPONSE:", err.response?.data);
+      alert("Gagal menyimpan order. Lihat console.");
+    }
+
+}
+
 </script>

@@ -19,6 +19,17 @@
     <div class="mini muted">{{ jadwalInfo }}</div>
 
     <CategoryChips />
+    <label class="mini" style="margin-top:14px">
+      <input
+        type="checkbox"
+        v-model="store.usePersonalized"
+        @change="onTogglePersonalized"
+      />
+      Gunakan rekomendasi personal
+    </label>
+    <div class="mini muted">
+      Berdasarkan histori belanja kamu
+    </div>
     <div class="stack" style="margin-top:16px">
   <button class="btn" @click="store.recommend()">Buat Paket</button>
   <button class="btn secondary" @click="store.sendWA()">Pesan via WhatsApp</button>
@@ -43,9 +54,14 @@ function updateJadwal() {
   const loc = store.locations.find(l => l.val === store.lokasi);
   jadwalInfo.value = loc ? loc.info : "-";
 }
-
+async function onTogglePersonalized() {
+  if (store.usePersonalized && !store.personalizedWeights) {
+    await store.loadPersonalizedWeights();
+  }
+}
 onMounted(async () => {
   await store.loadInitialData();
   updateJadwal();
 });
+
 </script>

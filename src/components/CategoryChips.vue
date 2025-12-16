@@ -28,11 +28,18 @@ function toggle(catId, checked) {
   store.enabled[catId] = checked;
 
   if (!checked) {
+    // bersihkan semua state kategori
     delete store.qty[catId];
+    delete store.chosenProduct[catId];
   } else {
-    store.qty[catId] = store.qty[catId] || 1;
+    // kategori aktif, tapi blm ada keputusan
+    store.qty[catId] = 0;
+    store.chosenProduct[catId] = null;
   }
 
   store.save();
 }
+
+
+
 </script>

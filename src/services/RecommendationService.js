@@ -36,7 +36,8 @@ export function totalAfterPool(raw, poolPct) {
 }
 
 // Full algorithm
-export function recommendBalanced(store) {
+export function recommendBalanced(store, activeWeights) {
+  const weights = activeWeights || {};
   const enabledCats = store.categories
     .filter(c => store.enabled[c.id])
     .map(c => c.id);
@@ -48,7 +49,7 @@ export function recommendBalanced(store) {
 
   const budgetTarget = store.budget * (store.targetFill / 100);
   const products = store.products;
-  const weights = store.weights;
+ 
 
   const skus = {};
 
