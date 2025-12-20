@@ -1,25 +1,31 @@
 <template>
-  <div class="card" style="max-width:400px;margin:40px auto">
-    <h2>Register</h2>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <h2 class="brand">Budgee</h2>
+      <p class="subtitle">Buat akun dan mulai belanja hemat</p>
 
-    <form @submit.prevent="register">
-      <input v-model="name" placeholder="Name" />
-      <input v-model="email" placeholder="Email" />
-      <input v-model="password" type="password" placeholder="Password" />
+      <form @submit.prevent="register">
+        <input v-model="name" placeholder="Nama lengkap" />
+        <input v-model="email" placeholder="Email" />
+        <input v-model="password" type="password" placeholder="Password" />
 
-      <button class="btn" type="submit">Create Account</button>
-    </form>
+        <button class="btn primary" type="submit">
+          Daftar
+        </button>
+      </form>
 
-    <p v-if="errorMessage" class="text-red-500" style="margin-top:10px">
-      {{ errorMessage }}
-    </p>
+      <p v-if="errorMessage" class="error">
+        {{ errorMessage }}
+      </p>
 
-    <div class="mini muted" style="margin-top:10px">
-      Sudah punya akun?
-      <a href="#" @click.prevent="router.push('/login')">Login</a>
+      <div class="switch">
+        Sudah punya akun?
+        <a href="#" @click.prevent="router.push('/login')">Login</a>
+      </div>
     </div>
   </div>
 </template>
+
 
 <script setup>
 import { ref } from "vue";

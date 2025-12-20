@@ -93,4 +93,76 @@
       transition:.25s;z-index:50;font-size:13px
     }
     .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-  
+  .auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7fafc;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.brand {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #16a34a;
+  text-align: center;
+}
+
+.subtitle {
+  margin: 6px 0 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.btn.primary {
+  width: 100%;
+  background: #16a34a;
+  color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn.primary:hover {
+  background: #15803d;
+}
+
+.switch {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.switch a {
+  color: #16a34a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.error {
+  margin-top: 10px;
+  color: #dc2626;
+  font-size: 13px;
+  text-align: center;
+}

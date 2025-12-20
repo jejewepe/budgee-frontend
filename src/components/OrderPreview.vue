@@ -43,9 +43,7 @@
 
     </div>
     <div v-else class="muted">Tidak dapat memuat riwayat.</div>
-    <RouterLink to="/orders" class="link">
-      Lihat semua riwayat →
-    </RouterLink>
+    
   </div>
 </template>
 

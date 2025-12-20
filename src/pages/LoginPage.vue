@@ -1,13 +1,24 @@
 <template>
-  <div class="card" style="max-width:400px;margin:40px auto">
-    <h2>Login</h2>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <h2 class="brand">Budgee</h2>
+      <p class="subtitle">Masuk untuk lanjut belanja cerdas</p>
 
-    <input v-model="email" placeholder="Email" />
-    <input v-model="password" type="password" placeholder="Password" />
+      <input v-model="email" placeholder="Email" />
+      <input v-model="password" type="password" placeholder="Password" />
 
-    <button class="btn" @click="doLogin">Login</button>
+      <button class="btn primary" @click="doLogin">
+        Login
+      </button>
+
+      <div class="switch">
+        Belum punya akun?
+        <router-link to="/register">Daftar</router-link>
+      </div>
+    </div>
   </div>
 </template>
+
 
 <script setup>
 import { ref } from "vue";
